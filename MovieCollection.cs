@@ -28,7 +28,7 @@ public class MovieCollection {
         string searchTitle = title.Trim();
 
         foreach (Movie movie in _movies) {
-            if (string.Equals(movie.Title, searchTitle, StringComparison.OrdinalIgnoreCase)) {
+            if (string.Equals(movie.Title.Trim(), searchTitle, StringComparison.OrdinalIgnoreCase)) {
                 return movie;
             }
         }
