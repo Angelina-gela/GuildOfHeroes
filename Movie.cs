@@ -4,7 +4,7 @@ public class Movie {
     public int Year;
     public int DurationMinutes;
     public double Rating { get; private set; }
-    public bool IsWatched;
+    public bool IsWatched { get; private set; }
 
     public Movie(string title, string director, int year, int durationMinutes, double rating) {
         Title = title;
@@ -27,6 +27,10 @@ public class Movie {
         }
 
         Rating = newRating;
+    }
+
+    public void MarkWatched() {
+        IsWatched = true;
     }
 
     public string GetInfo() {
