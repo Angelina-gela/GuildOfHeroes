@@ -3,7 +3,7 @@ public class Movie {
     public string Director;
     public int Year;
     public int DurationMinutes;
-    public double Rating;
+    public double Rating { get; private set; }
     public bool IsWatched;
 
     public Movie(string title, string director, int year, int durationMinutes, double rating) {
@@ -11,7 +11,13 @@ public class Movie {
         Director = director;
         Year = year;
         DurationMinutes = durationMinutes;
-        Rating = rating;
+
+        if (rating < 0 || rating > 10) {
+            Rating = 0;
+        } else {
+            Rating = rating;
+        }
+
         IsWatched = false;
     }
 
