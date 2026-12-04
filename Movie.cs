@@ -28,4 +28,13 @@ public class Movie {
 
         Rating = newRating;
     }
+
+    public string GetInfo() {
+        return $">>> {Title} <<<\n" +
+               $"Режиссёр: {Director}\n" +
+               $"Год: {Year}\n" +
+               $"Длительность: {DurationMinutes} мин\n" +
+               $"Рейтинг: {Rating}\n" +
+               $"Просмотрен: {(IsWatched ? "да" : "нет")}";
+    }
 }

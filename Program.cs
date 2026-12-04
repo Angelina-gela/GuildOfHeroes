@@ -54,43 +54,39 @@ Movie interstellar = new Movie("Интерстеллар", "Кристофер �
 Movie inception = new Movie("Начало", "Кристофер Нолан", 2010, 148, 8.8);
 Movie greenMile = new Movie("Зелёная миля", "Фрэнк Дарабонт", 1999, 189, 9.1);
 
-interstellar.IsWatched = true;
+List<Movie> movies = new List<Movie>();
+movies.Add(interstellar);
+movies.Add(inception);
+movies.Add(greenMile);
 
 Console.WriteLine();
-Console.WriteLine(">>> Фильм 1 <<<");
-Console.WriteLine($"Название: {interstellar.Title}");
-Console.WriteLine($"Режиссёр: {interstellar.Director}");
-Console.WriteLine($"Год: {interstellar.Year}");
-Console.WriteLine($"Длительность: {interstellar.DurationMinutes} мин");
-Console.WriteLine($"Рейтинг: {interstellar.Rating}");
-Console.WriteLine($"Просмотрен: {(interstellar.IsWatched ? "да" : "нет")}");
+Console.WriteLine(">>> Моя коллекция фильмов <<<");
+Console.WriteLine($"Фильмов: {movies.Count}");
+
+if (movies.Count > 0) {
+    Console.WriteLine($"Первый: {movies[0].Title}");
+    Console.WriteLine($"Последний: {movies[movies.Count - 1].Title}");
+}
+
+Movie shawshank = new Movie("Побег из Шоушенка", "Фрэнк Дарабонт", 1994, 142, 9.3);
+movies.Add(shawshank);
+
+Console.WriteLine($"После добавления: {movies.Count}");
 
 Console.WriteLine();
-
-Console.WriteLine(">>> Фильм 2 <<<");
-Console.WriteLine($"Название: {inception.Title}");
-Console.WriteLine($"Режиссёр: {inception.Director}");
-Console.WriteLine($"Год: {inception.Year}");
-Console.WriteLine($"Длительность: {inception.DurationMinutes} мин");
-Console.WriteLine($"Рейтинг: {inception.Rating}");
-Console.WriteLine($"Просмотрен: {(inception.IsWatched ? "да" : "нет")}");
-
-Console.WriteLine();
-
-Console.WriteLine(">>> Фильм 3 <<<");
-Console.WriteLine($"Название: {greenMile.Title}");
-Console.WriteLine($"Режиссёр: {greenMile.Director}");
-Console.WriteLine($"Год: {greenMile.Year}");
-Console.WriteLine($"Длительность: {greenMile.DurationMinutes} мин");
-Console.WriteLine($"Рейтинг: {greenMile.Rating}");
-Console.WriteLine($"Просмотрен: {(greenMile.IsWatched ? "да" : "нет")}");
-
-Console.WriteLine();
-Console.WriteLine(">>> Проверка действия SetRating <<<");
-Console.WriteLine($"Рейтинг «Начала» до изменения: {inception.Rating}");
+foreach (Movie movie in movies) {
+    Console.WriteLine(movie.GetInfo());
+    Console.WriteLine();
+}
 
 inception.SetRating(9.5);
-Console.WriteLine($"После допустимого изменения: {inception.Rating}");
+Console.WriteLine($"«Начало» через переменную: {inception.Rating}");
+Console.WriteLine($"«Начало» через список: {movies[1].Rating}");
 
-inception.SetRating(15);
-Console.WriteLine($"После недопустимого изменения: {inception.Rating}");
+int highRatedCount = 0;
+foreach (Movie movie in movies) {
+    if (movie.Rating >= 9) {
+        highRatedCount += 1;
+    }
+}
+Console.WriteLine($"Фильмов с рейтингом от 9: {highRatedCount}");
