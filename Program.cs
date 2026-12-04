@@ -21,24 +21,44 @@ Console.WriteLine();
 
 QuestBoard board = new QuestBoard(guild);
 
-Quest floatQuest = new Quest(101, "Вернуть поплавок", 100, 30);
-Console.WriteLine($"Поручение добавлено: {board.AddQuest(floatQuest)}");
-Console.WriteLine($">>> №{floatQuest.Id}: {floatQuest.Title} <<<");
+board.AddQuest(new Quest(101, "Вернуть поплавок", 100, 30));
+board.TryAssign(101, "Сергей");
+board.TryComplete(101);
 
-Console.WriteLine($"Назначение Сергея: {board.TryAssign(101, " сЕрГеЙ ")}");
-Hero? assigned = floatQuest.AssignedHero;
-if (assigned != null) {
-    Console.WriteLine($"Исполнитель: {assigned.Name}");
-}
-Console.WriteLine($"Опыт после назначения: {sergey.Experience}");
+board.AddQuest(new Quest(102, "Проверить нижнюю площадку", 100, 10));
+board.AddQuest(new Quest(103, "Снять мерки для насоса больницы", 100, 20));
+board.AddQuest(new Quest(104, "Обследовать ответвление", 100, 15));
 
-Console.WriteLine($"Завершение: {board.TryComplete(101)}");
-Console.WriteLine($"Опыт после завершения: {sergey.Experience}");
-Console.WriteLine($"Повторное завершение: {board.TryComplete(101)}");
-Console.WriteLine($"Опыт после повтора: {sergey.Experience}");
+Console.WriteLine($"Сергей на №102: {board.TryAssign(102, "Сергей")}");
+Console.WriteLine($"Сергей на №103: {board.TryAssign(103, "Сергей")}");
+Console.WriteLine($"Отмена №102: {board.TryCancel(102)}");
+Console.WriteLine($"Сергей на №103: {board.TryAssign(103, "Сергей")}");
+Console.WriteLine($"Завершение №103: {board.TryComplete(103)}");
+Console.WriteLine($"Ярослав на №104: {board.TryAssign(104, "Ярослав")}");
+Console.WriteLine($"Удалить Сергея: {board.TryRemoveMember("Сергей")}");
 
 Console.WriteLine();
-Console.WriteLine(floatQuest.GetInfo());
+List<Quest> quests = board.GetQuests();
+foreach (Quest quest in quests) {
+    Console.WriteLine(quest.GetInfo());
+}
+
+Console.WriteLine($"Открыто: {board.CountByStatus(QuestStatus.Open)}, " +
+                  $"назначено: {board.CountByStatus(QuestStatus.Assigned)}, " +
+                  $"выполнено: {board.CountByStatus(QuestStatus.Completed)}, " +
+                  $"отменено: {board.CountByStatus(QuestStatus.Cancelled)}");
+
+Quest? yaroslavQuest = board.FindActiveQuest("Ярослав");
+if (yaroslavQuest != null) {
+    Console.WriteLine($"Ярослав сейчас: №{yaroslavQuest.Id} «{yaroslavQuest.Title}»");
+}
+
+Quest? sergeyQuest = board.FindActiveQuest("Сергей");
+if (sergeyQuest == null) {
+    Console.WriteLine("Сергей сейчас: свободен");
+}
+
+Console.WriteLine();
 Console.WriteLine(sergey.GetInfo());
 
 // Собственный проект: закрытая коллекция фильмов
@@ -89,17 +109,24 @@ Console.WriteLine($"Фильмов после удаления: {collection.Movi
 
 Console.WriteLine($"Фильмов с рейтингом от 9: {collection.CountHighRated(9)}");
 
-// Собственный проект: операция над фильмом
+// Собственный проект: состояния просмотра
 
-MovieViewing viewing = new MovieViewing(1, 9.0);
+ViewingBoard viewings = new ViewingBoard(collection);
+MovieViewing firstViewing = new MovieViewing(1, 9.0);
+MovieViewing secondViewing = new MovieViewing(2, 9.0);
+viewings.AddViewing(firstViewing);
+viewings.AddViewing(secondViewing);
 
 Console.WriteLine();
-Console.WriteLine($">>> Просмотр №{viewing.Id} <<<");
+Console.WriteLine(">>> Просмотр фильмов <<<");
 
-Console.WriteLine($"Старт «Интерстеллара» (рейтинг 8,7): {viewing.TryStart(interstellar)}");
-Console.WriteLine($"Старт «Зелёной мили» (рейтинг 9,1): {viewing.TryStart(greenMile)}");
-Console.WriteLine($"Завершение просмотра: {viewing.TryFinish()}");
-Console.WriteLine($"Повторное завершение: {viewing.TryFinish()}");
+Console.WriteLine($"Первый старт «Зелёной мили»: {viewings.TryStart(1, "зелёная миля")}");
+Console.WriteLine($"Второй старт «Зелёной мили»: {viewings.TryStart(2, "зелёная миля")}");
+Console.WriteLine($"Отмена первого: {viewings.TryCancel(1)}");
+Console.WriteLine($"Второй старт после отмены: {viewings.TryStart(2, "зелёная миля")}");
+Console.WriteLine($"Завершение второго: {viewings.TryFinish(2)}");
+Console.WriteLine($"Повторное завершение: {viewings.TryFinish(2)}");
+Console.WriteLine($"Отмена завершённого: {viewings.TryCancel(2)}");
 
 Movie? watchedMovie = collection.FindMovieByTitle("зелёная миля");
 if (watchedMovie != null) {

@@ -2,7 +2,7 @@ public class MovieViewing {
     public int Id { get; private set; }
     public double MinRating { get; private set; }
     public Movie? Movie { get; private set; }
-    public bool IsFinished { get; private set; }
+    public MovieViewingStatus Status { get; private set; }
 
     public MovieViewing(int id, double minRating) {
         Id = id;
@@ -16,14 +16,11 @@ public class MovieViewing {
         }
 
         Movie = null;
-        IsFinished = false;
+        Status = MovieViewingStatus.Open;
     }
 
     public bool TryStart(Movie movie) {
-        if (IsFinished) {
-            return false;
-        }
-        if (Movie != null) {
+        if (Status != MovieViewingStatus.Open) {
             return false;
         }
         if (movie.IsWatched) {
@@ -34,11 +31,12 @@ public class MovieViewing {
         }
 
         Movie = movie;
+        Status = MovieViewingStatus.Active;
         return true;
     }
 
     public bool TryFinish() {
-        if (IsFinished) {
+        if (Status != MovieViewingStatus.Active) {
             return false;
         }
 
@@ -48,7 +46,16 @@ public class MovieViewing {
         }
 
         movie.MarkWatched();
-        IsFinished = true;
+        Status = MovieViewingStatus.Finished;
+        return true;
+    }
+
+    public bool TryCancel() {
+        if (Status != MovieViewingStatus.Open && Status != MovieViewingStatus.Active) {
+            return false;
+        }
+
+        Status = MovieViewingStatus.Cancelled;
         return true;
     }
 }
