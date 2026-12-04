@@ -14,4 +14,12 @@ public class Movie {
         Rating = rating;
         IsWatched = false;
     }
+
+    public void SetRating(double newRating) {
+        if (newRating < 0 || newRating > 10) {
+            return;
+        }
+
+        Rating = newRating;
+    }
 }
