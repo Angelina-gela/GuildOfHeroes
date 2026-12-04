@@ -10,83 +10,90 @@ alexander.TakeDamage(10);
 alexander.Heal(10);
 
 Guild guild = new Guild("Гильдия героев");
-guild.Heroes.Add(yaroslav);
-guild.Heroes.Add(anastasia);
-guild.Heroes.Add(artem);
-guild.Heroes.Add(alexander);
-guild.Heroes.Add(sergey);
+guild.AddHero(yaroslav);
+guild.AddHero(anastasia);
+guild.AddHero(artem);
+guild.AddHero(alexander);
+guild.AddHero(sergey);
+
+List<Hero> members = guild.GetMembers();
 
 Console.WriteLine($">>> {guild.Name}: перекличка <<<");
-Console.WriteLine($"Участников: {guild.Heroes.Count}");
+Console.WriteLine($"Участников: {guild.MemberCount}");
 
-if (guild.Heroes.Count > 0) {
-    Console.WriteLine($"Первый: {guild.Heroes[0].Name}");
-    Console.WriteLine($"Последний: {guild.Heroes[guild.Heroes.Count - 1].Name}");
+if (members.Count > 0) {
+    Console.WriteLine($"Первый: {members[0].Name}");
+    Console.WriteLine($"Последний: {members[members.Count - 1].Name}");
 }
 
 Console.WriteLine();
-foreach (Hero hero in guild.Heroes) {
+foreach (Hero hero in members) {
     Console.WriteLine(hero.GetInfo());
     Console.WriteLine();
 }
 
-int strongCount = 0;
-foreach (Hero hero in guild.Heroes) {
-    if (hero.Health >= 120) {
-        strongCount += 1;
-    }
+Hero? found = guild.FindHeroByName(" аРтЁм ");
+if (found != null) {
+    Console.WriteLine($"Найден по запросу « аРтЁм »: {found.Name}");
+} else {
+    Console.WriteLine("По запросу « аРтЁм » никого нет.");
 }
-Console.WriteLine($"Могут нести тяжёлые ящики (здоровье от 120): {strongCount}");
 
-if (guild.Heroes.Count > 0) {
-    Hero strongest = guild.Heroes[0];
-    foreach (Hero hero in guild.Heroes) {
-        if (hero.Health > strongest.Health) {
-            strongest = hero;
-        }
-    }
+Console.WriteLine($"Повтор Александра принят: {guild.AddHero(alexander)}");
+Console.WriteLine($"Удалён отсутствующий: {guild.RemoveHero("Борис")}");
+Console.WriteLine($"Участников после проверок: {guild.MemberCount}");
+
+Console.WriteLine($"Могут нести тяжёлые ящики (здоровье от 120): {guild.CountHealthy(120)}");
+
+Hero? strongest = guild.FindStrongest();
+if (strongest != null) {
     Console.WriteLine($"Самый здоровый: {strongest.Name} ({strongest.Health})");
 }
 
-// Собственный проект: коллекция фильмов
+// Собственный проект: закрытая коллекция фильмов
 
 Movie interstellar = new Movie("Интерстеллар", "Кристофер Нолан", 2014, 169, 8.7);
 Movie inception = new Movie("Начало", "Кристофер Нолан", 2010, 148, 8.8);
 Movie greenMile = new Movie("Зелёная миля", "Фрэнк Дарабонт", 1999, 189, 9.1);
+Movie shawshank = new Movie("Побег из Шоушенка", "Фрэнк Дарабонт", 1994, 142, 9.3);
 
-List<Movie> movies = new List<Movie>();
-movies.Add(interstellar);
-movies.Add(inception);
-movies.Add(greenMile);
+MovieCollection collection = new MovieCollection("Моя коллекция фильмов");
 
 Console.WriteLine();
-Console.WriteLine(">>> Моя коллекция фильмов <<<");
-Console.WriteLine($"Фильмов: {movies.Count}");
+Console.WriteLine($">>> {collection.Name} <<<");
 
-if (movies.Count > 0) {
-    Console.WriteLine($"Первый: {movies[0].Title}");
-    Console.WriteLine($"Последний: {movies[movies.Count - 1].Title}");
-}
+Console.WriteLine($"Принят «Интерстеллар»: {collection.AddMovie(interstellar)}");
+Console.WriteLine($"Принят «Начало»: {collection.AddMovie(inception)}");
+Console.WriteLine($"Принят «Зелёная миля»: {collection.AddMovie(greenMile)}");
+Console.WriteLine($"Принят «Побег из Шоушенка»: {collection.AddMovie(shawshank)}");
 
-Movie shawshank = new Movie("Побег из Шоушенка", "Фрэнк Дарабонт", 1994, 142, 9.3);
-movies.Add(shawshank);
+Movie duplicateMovie = new Movie(" началО ", "Кристофер Нолан", 2010, 148, 8.8);
+Console.WriteLine($"Повтор « началО » принят: {collection.AddMovie(duplicateMovie)}");
+Console.WriteLine($"Фильмов в коллекции: {collection.MovieCount}");
 
-Console.WriteLine($"После добавления: {movies.Count}");
-
+List<Movie> movies = collection.GetMovies();
 Console.WriteLine();
 foreach (Movie movie in movies) {
     Console.WriteLine(movie.GetInfo());
     Console.WriteLine();
 }
 
-inception.SetRating(9.5);
-Console.WriteLine($"«Начало» через переменную: {inception.Rating}");
-Console.WriteLine($"«Начало» через список: {movies[1].Rating}");
-
-int highRatedCount = 0;
-foreach (Movie movie in movies) {
-    if (movie.Rating >= 9) {
-        highRatedCount += 1;
-    }
+Movie? foundMovie = collection.FindMovieByTitle("  зелёная МИЛЯ ");
+if (foundMovie != null) {
+    Console.WriteLine($"Найден по запросу «  зелёная МИЛЯ »: {foundMovie.Title}");
+} else {
+    Console.WriteLine("По запросу «  зелёная МИЛЯ » ничего нет.");
 }
-Console.WriteLine($"Фильмов с рейтингом от 9: {highRatedCount}");
+
+Movie? missingMovie = collection.FindMovieByTitle("Аватар");
+if (missingMovie != null) {
+    Console.WriteLine($"Найден по запросу «Аватар»: {missingMovie.Title}");
+} else {
+    Console.WriteLine("По запросу «Аватар» ничего нет.");
+}
+
+Console.WriteLine($"Удалён отсутствующий «Аватар»: {collection.RemoveMovie("Аватар")}");
+Console.WriteLine($"Удалён «Начало»: {collection.RemoveMovie("начало")}");
+Console.WriteLine($"Фильмов после удаления: {collection.MovieCount}");
+
+Console.WriteLine($"Фильмов с рейтингом от 9: {collection.CountHighRated(9)}");
