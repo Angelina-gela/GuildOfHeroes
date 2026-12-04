@@ -1,0 +1,17 @@
+public class Movie {
+    public string Title;
+    public string Director;
+    public int Year;
+    public int DurationMinutes;
+    public double Rating;
+    public bool IsWatched;
+
+    public Movie(string title, string director, int year, int durationMinutes, double rating) {
+        Title = title;
+        Director = director;
+        Year = year;
+        DurationMinutes = durationMinutes;
+        Rating = rating;
+        IsWatched = false;
+    }
+}
